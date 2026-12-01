@@ -45,6 +45,10 @@ Claude Code and Codex. Ponytail starts in `full` mode by default. On a new
 Codex install, review and trust the Ponytail hooks in `/hooks`, then start a
 new session.
 
+The script also links the [Clarity writing skill](https://github.com/addyosmani/clarity/tree/e27ceeff60368cf6966b4ea00a5b9b36418ee9a0)
+into Claude Code and Codex. The linked revision is stored in
+`configuration/agents/skills/clarity`.
+
 ## rex beta
 
 Download the macOS beta from the [Rex tester portal](https://www.superlogical.com/rex/docs/installation).

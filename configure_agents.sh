@@ -47,10 +47,11 @@ install_link "$AGENTS_DIR/AGENTS.md" ~/.codex/AGENTS.md "$AGENTS_DIR"
 # Claude-specific settings.
 install_link "$REPO/configuration/.claude/settings.json" ~/.claude/settings.json "$REPO/configuration/.claude"
 
-# Install the shared, explicitly invoked codebase refactoring skill.
+# Install shared skills.
 mkdir -p ~/.claude/skills ~/.codex/skills
 for harness in ~/.claude ~/.codex; do
   install_link "$AGENTS_DIR/skills/untangle-codebase" "$harness/skills/untangle-codebase" "$AGENTS_DIR"
+  install_link "$AGENTS_DIR/skills/clarity" "$harness/skills/clarity" "$AGENTS_DIR"
 done
 
 # Let the plugin managers keep their own caches and local settings.
