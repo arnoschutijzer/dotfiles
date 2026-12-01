@@ -52,3 +52,22 @@ mkdir -p ~/.claude/skills ~/.codex/skills
 for harness in ~/.claude ~/.codex; do
   install_link "$AGENTS_DIR/skills/untangle-codebase" "$harness/skills/untangle-codebase" "$AGENTS_DIR"
 done
+
+# Let the plugin managers keep their own caches and local settings.
+if command -v claude >/dev/null && [[ ~/.claude/settings.json -ef "$REPO/configuration/.claude/settings.json" ]]; then
+  claude_plugins=$(claude plugin list --json)
+  if ! jq -e 'any(.[]; .id == "ponytail@ponytail" and .scope == "user")' <<< "$claude_plugins" >/dev/null; then
+    claude plugin install ponytail --marketplace DietrichGebert/ponytail
+  fi
+fi
+
+if command -v codex >/dev/null; then
+  codex_plugins=$(codex plugin list --marketplace ponytail --json)
+  if ! jq -e 'any(.installed[]; .pluginId == "ponytail@ponytail")' <<< "$codex_plugins" >/dev/null; then
+    codex_marketplaces=$(codex plugin marketplace list --json)
+    if ! jq -e 'any(.marketplaces[]; .name == "ponytail")' <<< "$codex_marketplaces" >/dev/null; then
+      codex plugin marketplace add DietrichGebert/ponytail
+    fi
+    codex plugin add ponytail@ponytail
+  fi
+fi

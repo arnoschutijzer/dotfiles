@@ -38,6 +38,13 @@ casks and App Store downloads.
    it. The oMLX provider is registered by `configure_hermes.sh`; the cloud
    provider stays the Hermes default.
 
+## agent setup
+
+`make configure` runs `./configure_agents.sh`, which installs Ponytail for
+Claude Code and Codex. Ponytail starts in `full` mode by default. On a new
+Codex install, review and trust the Ponytail hooks in `/hooks`, then start a
+new session.
+
 ## rex beta
 
 Download the macOS beta from the [Rex tester portal](https://www.superlogical.com/rex/docs/installation).
