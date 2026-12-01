@@ -1,4 +1,3 @@
-tap "jundot/omlx", "https://github.com/jundot/omlx", trusted: true
 tap "openai/tools", trusted: true
 tap "pulumi/tap", trusted: true
 tap "snyk/tap", trusted: true
@@ -42,8 +41,6 @@ brew "helmfile"
 brew "node"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# Self-improving AI agent that creates skills from experience
-brew "hermes-agent"
 # Client library for huggingface.co hub
 brew "hf"
 # Lightweight and flexible command-line JSON processor
@@ -104,8 +101,6 @@ brew "yt-dlp"
 brew "zizmor"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
-# LLM inference server optimized for Apple Silicon
-brew "jundot/omlx/omlx"
 # Run macOS and Linux VMs on Apple Hardware
 brew "openai/tools/tart", trusted: true
 # Password manager that keeps all passwords secure behind one password

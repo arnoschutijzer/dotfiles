@@ -12,7 +12,7 @@ path=("$HOME/bin" /Applications $path)
 export GOPATH="$HOME/.go"
 path=($path "$GOPATH/bin")
 
-# Local tools, including uv and Hermes.
+# Local tools, including uv.
 path=("$HOME/.local/bin" $path)
 
 # Keep mise-managed runtimes ahead of other tools, including inherited paths.
