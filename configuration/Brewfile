@@ -134,15 +134,10 @@ cask "drawio"
 cask "firefox@developer-edition"
 # UI toolkit for building applications for mobile, web and desktop
 cask "flutter"
-cask "font-caskaydia-cove-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Web browser
 cask "google-chrome"
 # Client for the Google Drive storage service
 cask "google-drive"
-# Open-source desktop AI agent
-cask "hermes-desktop"
 # App to manage software development and track bugs
 cask "linear"
 # Support for Logitech G gear
@@ -175,7 +170,6 @@ cask "temurin"
 cask "vlc"
 # Multiplayer code editor
 cask "zed@preview"
-mas "Defguard", id: 6754601166
 mas "eID-Signer", id: 1407740667
 mas "GarageBand", id: 682658836
 mas "Harvest", id: 506189836
