@@ -3,6 +3,9 @@
     "commit": "",
     "pr": ""
   },
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5"
+  },
   "permissions": {
     "allow": [
       "mcp__linear__save_issue",
@@ -80,6 +83,9 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "low"
     }
   },
   "pluginConfigs": {
@@ -92,6 +98,7 @@
   },
   "tui": "fullscreen",
   "theme": "auto",
+  "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true
 }
