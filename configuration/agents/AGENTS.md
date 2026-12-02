@@ -4,6 +4,8 @@ Never add AI or Claude attribution to a commit message, pull request body, issue
 
 Build features as vertical slices, starting with a walking skeleton; commit each slice separately.
 
+Before handing off committed changes, push the task branch and use its open pull request or create one. Verify the pull request includes your latest commit and share its link. Keep work local when requested. If publishing is blocked, report the specific step and why.
+
 Describe only what you did and what is true now. Every sentence in a summary names an action you took, a fact you found, or a decision the user needs to make. Mention untouched scope only when the user asked for it and you left it out.
 
 Example summary after a change:
