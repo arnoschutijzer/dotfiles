@@ -52,6 +52,9 @@ mkdir -p ~/.claude/skills ~/.codex/skills
 for harness in ~/.claude ~/.codex; do
   install_link "$AGENTS_DIR/skills/untangle-codebase" "$harness/skills/untangle-codebase" "$AGENTS_DIR"
   install_link "$AGENTS_DIR/skills/clarity" "$harness/skills/clarity" "$AGENTS_DIR"
+  for skill in simplify-diff incremental-commits api-docs-pass handoff-prompt; do
+    install_link "$AGENTS_DIR/skills/$skill" "$harness/skills/$skill" "$AGENTS_DIR"
+  done
 done
 
 # Let the plugin managers keep their own caches and local settings.
