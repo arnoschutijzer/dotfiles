@@ -1,3 +1,4 @@
+tap "jundot/omlx", "https://github.com/jundot/omlx", trusted: true
 tap "openai/tools", trusted: true
 tap "pulumi/tap", trusted: true
 tap "snyk/tap", trusted: true
@@ -37,10 +38,6 @@ brew "grep"
 brew "helm"
 # Deploy Kubernetes Helm Charts
 brew "helmfile"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
 # Client library for huggingface.co hub
 brew "hf"
 # Lightweight and flexible command-line JSON processor
@@ -65,6 +62,10 @@ brew "mole"
 brew "moon"
 # Port scanning utility for large networks
 brew "nmap"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Development kit for the Java programming language
+brew "openjdk@21"
 # Drop-in replacement for Terraform. Infrastructure as Code Tool
 brew "opentofu"
 # OCI Registry As Storage
@@ -79,6 +80,8 @@ brew "proto"
 brew "proton-pass-cli"
 # Develop and deploy code with zero configuration
 brew "railway"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
 # Safe, concurrent, practical language
 brew "rust"
 # Easy and Repeatable Kubernetes Development
@@ -101,6 +104,8 @@ brew "yt-dlp"
 brew "zizmor"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
+# LLM inference server optimized for Apple Silicon
+brew "jundot/omlx/omlx"
 # Run macOS and Linux VMs on Apple Hardware
 brew "openai/tools/tart", trusted: true
 # Password manager that keeps all passwords secure behind one password
@@ -153,6 +158,8 @@ cask "protonvpn"
 cask "raindropio"
 # Control your tools with a few keystrokes
 cask "raycast"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # Team communication and collaboration software
 cask "slack"
 # Music streaming service
