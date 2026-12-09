@@ -45,8 +45,10 @@
       "Read(.env.*)",
       "Edit(.env)",
       "Edit(.env.*)",
-      "Bash(git push --force*)",
-      "Bash(git push -f*)"
+      "Bash(git push --force)",
+      "Bash(git push --force *)",
+      "Bash(git push -f)",
+      "Bash(git push -f *)"
     ],
     "defaultMode": "auto"
   },
@@ -82,7 +84,7 @@
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "high"
     },
     "claude-fable-5-2": {
       "effortLevel": "low"

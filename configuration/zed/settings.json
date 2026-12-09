@@ -40,6 +40,10 @@
       "enabled": true,
       "settings": {},
     },
+    "posthog": {
+      "enabled": true,
+      "url": "https://mcp.posthog.com/mcp"
+    },
   },
   "language_models": {
     "openai": {
