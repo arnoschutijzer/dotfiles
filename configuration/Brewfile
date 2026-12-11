@@ -114,6 +114,8 @@ cask "1password"
 cask "1password-cli"
 # Command-line tools for building and debugging Android apps
 cask "android-commandlinetools"
+# 3D creation suite
+cask "blender"
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
 # Anthropic's official Claude AI desktop app
@@ -130,6 +132,8 @@ cask "discord"
 cask "docker-desktop"
 # Online diagram software
 cask "drawio"
+# Launcher for *Epic Games* games
+cask "epic-games"
 # Web browser
 cask "firefox@developer-edition"
 # UI toolkit for building applications for mobile, web and desktop
@@ -179,9 +183,7 @@ mas "Keynote", id: 361285480
 mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
 mas "The Unarchiver", id: 425424353
-mas "uBlock Origin Lite", id: 6745342698
 mas "WhatsApp", id: 310633997
 mas "Xcode", id: 497799835
 uv "browser-use"
 uv "mlx-lm"
-npm "corepack"
