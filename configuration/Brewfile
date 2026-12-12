@@ -2,6 +2,8 @@ tap "jundot/omlx", "https://github.com/jundot/omlx", trusted: true
 tap "openai/tools", trusted: true
 tap "pulumi/tap", trusted: true
 tap "snyk/tap", trusted: true
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
 # Official Amazon AWS command-line interface
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -183,6 +185,7 @@ mas "Keynote", id: 361285480
 mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
 mas "The Unarchiver", id: 425424353
+mas "uBlock Origin Lite", id: 6745342698
 mas "WhatsApp", id: 310633997
 mas "Xcode", id: 497799835
 uv "browser-use"
