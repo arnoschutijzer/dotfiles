@@ -15,7 +15,7 @@ cd configuration
 # sudo timestamp on every invocation, so those prompts cannot be held off here.
 brew bundle
 
-# assuming these are all installed by this point...
-osascript -e 'tell application "System Events" to make login item at end with properties {path:"/Applications/Rex.app", hidden:true}'
-osascript -e 'tell application "System Events" to make login item at end with properties {path:"/Applications/Raycast.app", hidden:true}'
-osascript -e 'tell application "System Events" to make login item at end with properties {path:"/Applications/Slack.app", hidden:true}'
+for app in /Applications/{Rex,Raycast,Slack}.app; do
+  [[ -d "$app" ]] || continue
+  osascript -e "tell application \"System Events\" to make login item at end with properties {path:\"$app\", hidden:true}"
+done
