@@ -65,7 +65,7 @@ trap cleanup EXIT INT TERM
 # Every ssh call goes to a machine that lives for one run, so a host key is of
 # no use and a known_hosts entry would collide with the next run's VM.
 local -a ssh_options
-ssh_options=(-o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
+ssh_options=(-o ServerAliveInterval=15 -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 
 guest() { ssh -i "$key" "$ssh_options[@]" "$guest_user@$guest_ip" "$@" }
 
@@ -176,8 +176,20 @@ run_target() {
   local log="$work_dir/$target.log"
   info "make $target (log: $log)"
 
-  guest "cd ~/dotfiles && HOMEBREW_BUNDLE_MAS_SKIP='$(mas_skip_list)' make $target" \
-    > "$log" 2>&1 < /dev/null &
+  # Tart runs on the host. oMLX requires a kernel choice and the base image
+  # ships pnpm via npm, which conflicts with Homebrew's links.
+  # Use a separate Git config so public clones work without personal SSH keys.
+  guest "
+    cd ~/dotfiles || exit 1
+    export PATH=/opt/homebrew/bin:\$PATH
+    export GIT_CONFIG_GLOBAL=\$HOME/.gitconfig-vm
+    export HOMEBREW_BUNDLE_MAS_SKIP='$(mas_skip_list)'
+    export HOMEBREW_BUNDLE_BREW_SKIP='openai/tools/tart jundot/omlx/omlx'
+    if command -v pnpm >/dev/null; then
+      export HOMEBREW_BUNDLE_BREW_SKIP=\"\$HOMEBREW_BUNDLE_BREW_SKIP pnpm\"
+    fi
+    make $target
+  " > "$log" 2>&1 < /dev/null &
   local session=$!
 
   local -i waited=0
@@ -198,6 +210,9 @@ run_target() {
 
   if (( exit_code == 0 )); then
     pass "make $target"
+  elif [[ "$target" == bootstrap && $exit_code == 2 ]] &&
+       grep -Fxq 'Proton Pass holds the signing and SSH keys. Run: pass-cli login' "$log"; then
+    pass "make bootstrap reached the Proton Pass login step"
   else
     fail "make $target exited $exit_code"
     tail -n 20 "$log" | sed -e 's/^/    /'
