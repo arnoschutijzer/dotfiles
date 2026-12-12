@@ -11,7 +11,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 cd configuration
 
-brew bundle
+brew bundle || exit 1
 
 for app in /Applications/{Rex,Raycast,Slack}.app; do
   [[ -d "$app" ]] || continue
