@@ -41,6 +41,8 @@ fi
 if command -v codex > /dev/null 2>&1; then
   if grep -q '^\[mcp_servers\.linear\]' "$HOME/.codex/config.toml" 2>/dev/null; then
     echo "Linear MCP server already configured for Codex"
+  elif [ ! -t 0 ]; then
+    echo "Skipping Linear sign-in without a terminal. Rerun make configure interactively."
   else
     codex mcp add linear --url https://mcp.linear.app/mcp
   fi
