@@ -1,7 +1,5 @@
 #!/bin/zsh
 
-ln -sf "$(pwd)"/configuration/ghostty-configuration ~/Library/Application\ Support/com.mitchellh.ghostty/config
-
 # see https://ohmyz.sh/#install
 # RUNZSH and CHSH keep the installer non-interactive so make does not block.
 # KEEP_ZSHRC stops it replacing the .zshrc symlinked below.
