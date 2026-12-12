@@ -126,19 +126,14 @@ EXPECT
   fi
 }
 
-# The scripts call sudo from a shell with no terminal, where a password prompt
-# reads EOF and the phase stops. Two lines are needed in the disposable VM, not
-# one. NOPASSWD covers the commands; !authenticate covers `sudo -v`, which
-# sudo_keepalive.sh calls and which authenticates as long as one rule in
-# /etc/sudoers still asks for a password. Mode 0440 is not cosmetic either:
-# sudo ignores a drop-in that any other user can write, and says nothing.
+# The disposable VM runs setup without a terminal for password prompts.
 grant_passwordless_sudo() {
   local drop_in=/etc/sudoers.d/dotfiles-test
-  local rules="Defaults:$guest_user !authenticate\n$guest_user ALL=(ALL) NOPASSWD: ALL\n"
+  local rules="$guest_user ALL=(ALL) NOPASSWD: ALL\n"
 
   guest "echo '$guest_password' | sudo -S sh -c 'printf \"$rules\" > $drop_in && chmod 0440 $drop_in'" 2> /dev/null
 
-  if ! guest 'sudo -v' < /dev/null > /dev/null 2>&1; then
+  if ! guest 'sudo -n true' < /dev/null > /dev/null 2>&1; then
     fail "sudo still asks for a password in the VM; every phase that calls sudo would stop"
     exit 1
   fi

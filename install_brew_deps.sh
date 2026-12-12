@@ -11,8 +11,6 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 cd configuration
 
-# Cask installers with a pkg payload call sudo on their own. brew clears the
-# sudo timestamp on every invocation, so those prompts cannot be held off here.
 brew bundle
 
 for app in /Applications/{Rex,Raycast,Slack}.app; do
