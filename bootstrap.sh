@@ -40,7 +40,7 @@ fi
 # 3. The tools this script itself needs. gnupg holds the signing keys, pass-cli
 # reads them out of the vault, gh authenticates the clones. The Brewfile installs
 # these too, so `make apps` later is a no-op for them.
-brew install --quiet gnupg gh proton-pass-cli
+brew install --quiet gnupg gh proton-pass-cli || exit 1
 
 PASS_VAULT=Personal
 SSH_KEY="$HOME/.ssh/github_rsa"
