@@ -8,7 +8,7 @@ Prefer readability over conciseness.
 
 Use the following testing strategies:
 - many focused unit tests, property tests, contract tests, fuzzy tests
-- integration tests using 
+- integration tests
 - a few journey tests
 
 Use the `worktree` command-line utility when dealing with branches to create or switch to a worktree, rather than calling `git worktree add` directly. Run subsequent commands from the selected worktree:
