@@ -4,6 +4,14 @@ Never add any agent attribution anywhere unless the repository explicitly requir
 
 Prefer readability over conciseness.
 
+# Pull requests and verification
+
+Open a pull request as soon as the first slice is ready. Use a draft if more work remains. Update the same PR as you deliver subsequent slices.
+
+Starting with the first slice, publish a [GitHub pull request artifact](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts) named `Verification`. Update it after each slice and associate it with the commit you verified. Record what you checked, the results, and what remains unverified. Include screenshots or recordings when they help demonstrate the change. Keep sensitive data out of the report and attachments.
+
+If PR artifacts are unavailable, maintain a `Verification` section in the PR description.
+
 # Testing and worktrees
 
 Use the following testing strategies:
