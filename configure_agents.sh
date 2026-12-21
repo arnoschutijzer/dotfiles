@@ -47,6 +47,11 @@ install_link "$AGENTS_DIR/AGENTS.md" ~/.codex/AGENTS.md "$AGENTS_DIR"
 # Claude-specific settings.
 install_link "$REPO/configuration/.claude/settings.json" ~/.claude/settings.json "$REPO/configuration/.claude"
 
+# Vibe-specific settings. Vibe saves settings (e.g. "Always allow") through
+# this symlink into the repo working tree; commit them deliberately.
+mkdir -p ~/.vibe
+install_link "$REPO/configuration/.vibe/config.toml" ~/.vibe/config.toml "$REPO/configuration/.vibe"
+
 # Install shared skills. ~/.agents/skills is the cross-harness standard:
 # Codex and Vibe read it directly, Claude Code keeps its own links.
 mkdir -p ~/.claude/skills ~/.agents/skills
