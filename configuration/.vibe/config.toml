@@ -1,0 +1,11 @@
+theme = "textual-light"
+default_approval_policy = "smart-approve"
+
+[tools.bash]
+allowlist_extra = [
+    "claude",
+    "codex",
+    "command",
+    "vibe-path:exact:/Users/arno/.vibe/config.toml",
+    "vibe-path:exact:/Users/arno/.vibe/skills",
+]
