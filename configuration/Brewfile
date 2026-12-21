@@ -4,6 +4,8 @@ tap "pulumi/tap", trusted: true
 tap "snyk/tap", trusted: true
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
+# Simple, modern, secure file encryption
+brew "age"
 # Official Amazon AWS command-line interface
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -58,6 +60,8 @@ brew "llama.cpp"
 brew "mas"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
+# Minimal CLI coding agent
+brew "mistral-vibe"
 # Deep clean and optimize your Mac
 brew "mole"
 # Task runner and repo management tool for the web ecosystem, written in Rust
