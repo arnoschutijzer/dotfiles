@@ -58,7 +58,7 @@ mkdir -p ~/.claude/skills ~/.agents/skills
 for harness in ~/.claude ~/.agents; do
   install_link "$AGENTS_DIR/skills/untangle-codebase" "$harness/skills/untangle-codebase" "$AGENTS_DIR"
   install_link "$AGENTS_DIR/skills/clarity" "$harness/skills/clarity" "$AGENTS_DIR"
-  for skill in simplify-diff incremental-commits api-docs-pass handoff-prompt; do
+  for skill in simplify-diff incremental-commits api-docs-pass handoff-prompt shift-left; do
     install_link "$AGENTS_DIR/skills/$skill" "$harness/skills/$skill" "$AGENTS_DIR"
   done
 done
