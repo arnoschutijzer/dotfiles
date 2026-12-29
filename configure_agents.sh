@@ -56,10 +56,8 @@ install_link "$REPO/configuration/.vibe/config.toml" ~/.vibe/config.toml "$REPO/
 # Codex and Vibe read it directly, Claude Code keeps its own links.
 mkdir -p ~/.claude/skills ~/.agents/skills
 for harness in ~/.claude ~/.agents; do
-  install_link "$AGENTS_DIR/skills/untangle-codebase" "$harness/skills/untangle-codebase" "$AGENTS_DIR"
-  install_link "$AGENTS_DIR/skills/clarity" "$harness/skills/clarity" "$AGENTS_DIR"
-  for skill in simplify-diff incremental-commits api-docs-pass handoff-prompt shift-left; do
-    install_link "$AGENTS_DIR/skills/$skill" "$harness/skills/$skill" "$AGENTS_DIR"
+  for skill in "$AGENTS_DIR"/skills/*(/); do
+    install_link "$skill" "$harness/skills/${skill:t}" "$AGENTS_DIR"
   done
 done
 
