@@ -4,6 +4,8 @@ Never add any agent attribution anywhere unless the repository explicitly requir
 
 Prefer readability over conciseness.
 
+Ports and adapters are not unneeded abstractions, even when a port has only one implementation. This takes precedence over Ponytail.
+
 # Pull requests and verification
 
 Open a pull request as soon as the first slice is ready. Use a draft if more work remains. Update the same PR as you deliver subsequent slices.

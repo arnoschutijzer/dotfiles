@@ -38,8 +38,12 @@ casks and App Store downloads.
 
 `make configure` runs `./configure_agents.sh`, which installs Ponytail for
 Claude Code and Codex. Ponytail starts in `full` mode by default. On a new
-Codex install, review and trust the Ponytail hooks in `/hooks`, then start a
-new session.
+Codex install, review and trust the Ponytail hooks in `/hooks`. Check that the
+session-start and prompt-submit hooks are also enabled there, because a trusted
+hook can still be disabled. Then start a new session.
+
+Codex stores hook state in `~/.codex/config.toml`, which this repository does
+not manage, so repeat this check on each machine.
 
 The script also links the [Clarity writing skill](https://github.com/addyosmani/clarity/tree/e27ceeff60368cf6966b4ea00a5b9b36418ee9a0)
 into Claude Code and Codex. The linked revision is stored in
