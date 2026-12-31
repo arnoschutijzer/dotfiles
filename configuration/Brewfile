@@ -152,6 +152,8 @@ cask "google-drive"
 cask "linear"
 # Support for Logitech G gear
 cask "logitech-g-hub"
+# AI inference engine
+cask "magnitude"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Collaboration platform for API development
